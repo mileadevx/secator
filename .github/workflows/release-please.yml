@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   release-please:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: GoogleCloudPlatform/release-please-action@v4
         with:

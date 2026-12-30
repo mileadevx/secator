@@ -21,13 +21,13 @@ env:
 
 jobs:
   update-tools-table:
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     permissions:
       contents: write
     strategy:
       fail-fast: false
       matrix:
-        os: ["self-hosted"]
+        os: ["ubuntu-latest"]
     steps:
     - name: Checkout repository
       uses: actions/checkout@v3

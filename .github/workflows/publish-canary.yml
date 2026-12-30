@@ -21,7 +21,7 @@ env:
 
 jobs:
   publish-canary-docker:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:

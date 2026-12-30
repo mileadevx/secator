@@ -21,12 +21,12 @@ env:
 
 jobs:
   update-tools-versions:
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.11"]
-        os: [self-hosted]
+        os: [ubuntu-latest]
     steps:
     - name: Checkout repository
       uses: actions/checkout@v3

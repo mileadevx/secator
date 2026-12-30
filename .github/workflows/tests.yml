@@ -18,7 +18,7 @@ env:
 
 jobs:
   lint:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -37,7 +37,7 @@ jobs:
         secator test lint
 
   unit:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -66,12 +66,12 @@ jobs:
         path: .coverage.unit
 
   integration:
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.11"]
-        os: [self-hosted]
+        os: [ubuntu-latest]
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
@@ -146,12 +146,12 @@ jobs:
         path: .coverage.integration
 
   template:
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.11"]
-        os: [self-hosted]
+        os: [ubuntu-latest]
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
@@ -184,7 +184,7 @@ jobs:
         path: .coverage.template
 
   coverage:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     needs: [ unit, integration, template]
     strategy:
       fail-fast: false
